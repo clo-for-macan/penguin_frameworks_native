@@ -1151,6 +1151,17 @@ status_t IGraphicBufferProducer::oplusGbpSetExtension3(int32_t value) {
     return INVALID_OPERATION;
 }
 
+bool IGraphicBufferProducer::oplusGbpGetExtension4() {
+    // OOS libgui transaction code 45.
+    return false;
+}
+
+int32_t IGraphicBufferProducer::oplusGbpSetExtension4(int32_t value) {
+    // OOS libgui transaction code 46.
+    (void)value;
+    return INVALID_OPERATION;
+}
+
 #if COM_ANDROID_GRAPHICS_LIBGUI_FLAGS(BQ_EXTENDEDALLOCATE)
 status_t IGraphicBufferProducer::setAdditionalOptions(const std::vector<gui::AdditionalOptions>&) {
     // No-op for IGBP other than BufferQueue.

@@ -745,11 +745,11 @@ public:
     virtual status_t getConsumerUsage(uint64_t* outUsage) const = 0;
 
     // --- Oplus/OnePlus IGraphicBufferProducer ABI extension (OOS libgui) ---
-    // Six OEM-added vtable slots present in OnePlus/Oplus OOS libgui, inserted
+    // Eight OEM-added vtable slots present in OnePlus/Oplus OOS libgui, inserted
     // here between getConsumerUsage() and setAutoPrerotation() to preserve the
     // exact IGraphicBufferProducer vtable layout that OEM prebuilts rely on via
     // hardcoded vtable offsets. Declared in OOS Bp/Bn vtable order (which maps to
-    // OOS Binder transaction codes 39, 40, 42, 41, 43, 44 respectively).
+    // OOS Binder transaction codes 39, 40, 42, 41, 43, 44, 45, 46 respectively).
     // Signatures were reverse-engineered from the OOS Bp proxy Parcel I/O
     // (writeBool/writeInt32 args, readInt32 replies); exact semantics are
     // unconfirmed, so these are safe no-op stubs whose sole purpose is
@@ -760,6 +760,8 @@ public:
     virtual int32_t  oplusGbpGetExtension2();              // OOS txn 41
     virtual int32_t  oplusGbpGetExtension3();              // OOS txn 43
     virtual status_t oplusGbpSetExtension3(int32_t value); // OOS txn 44
+    virtual bool     oplusGbpGetExtension4();              // OOS txn 45
+    virtual int32_t  oplusGbpSetExtension4(int32_t value); // OOS txn 46
 
     // Enable/disable the auto prerotation at buffer allocation when the buffer
     // size is driven by the consumer.
